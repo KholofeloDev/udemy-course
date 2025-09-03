@@ -1,0 +1,45 @@
+services:
+  web:
+    image: odoo:17.0
+    platform: linux/amd64
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8070:8069"
+    volumes:
+      - ./odoo_web_data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./kholo_addons:/mnt/kholo_addons
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD_FILE=/run/secrets/postgresql_password
+      - DATABASE=postgres
+    secrets:
+      - postgresql_password
+
+  db:
+    image: postgres:13
+    restart: always
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgresql_password
+      - POSTGRES_USER=odoo
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    secrets:
+      - postgresql_password
+    volumes:
+      - ./odoo_db_data:/var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8081:8080"
+
+secrets:
+  postgresql_password:
+    file: odoo_pg_pass
