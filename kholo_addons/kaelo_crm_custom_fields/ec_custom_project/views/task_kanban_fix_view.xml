@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ensure Create (New) button is visible on task kanban -->
+    <record id="project_task_kanban_show_create" model="ir.ui.view">
+        <field name="name">project.task.kanban.show.create</field>
+        <field name="model">project.task</field>
+
+        <!-- Standard task kanban view of the Project app -->
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+
+        <field name="arch" type="xml">
+            <!-- Force create button to be available -->
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="create">true</attribute>
+                <!-- Optional: keep quick-create from columns -->
+                <!-- <attribute name="on_create">quick_create</attribute> -->
+            </xpath>
+        </field>
+    </record>
+</odoo>

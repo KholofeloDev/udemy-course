@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="kaelo_activity_tracker_tree_view" model="ir.ui.view">
+		<field name="name">kaelo.activity.tracker.tree.view</field>
+		<field name="model">kaelo.activity.tracker</field>
+		<field name="arch" type="xml">
+			<tree>
+				<field name="name"/>
+				<field name="company_id"/>
+				<field name="intermediary_house_id"/>
+				<field name="intermediary_consultant_id"/>
+				<field name="kaelo_consultant_ids" widget="many2many_tags"/>
+				<field name="region_id"/>
+				<field name="date"/>
+			</tree>
+		</field>
+	</record>
+
+	<record id="kaelo_activity_tracker_form_view" model="ir.ui.view">
+		<field name="name">kaelo.activity.tracker.form.view</field>
+		<field name="model">kaelo.activity.tracker</field>
+		<field name="arch" type="xml">
+			<form>
+				<header>
+				</header>
+                <sheet>
+					<h1><field name="name"/></h1>
+                    <group>
+
+						<group string="Intermediary Details">
+							<field name="kaelo_activity_type_id"/>
+							<field name="intermediary_house_id" domain="[('intermediary_house', '=', True)]"/>
+							<field name="intermediary_consultant_id" domain="[('intermediary_consultant', '=', True),('parent_id','=',intermediary_house_id)]"/>
+						</group>
+						<group string="Client Details">
+						   <field name="date"/>
+							<field name="company_id" domain="[('kaelo_client', '=', True)]"/>
+							<field name="region_id"/>
+						</group>
+                    </group>
+					<notebook>
+						<page string="Kaelo Details">
+							<group string="Consultants">
+								<field name="kaelo_consultant_ids" domain="[('kaelo_consultant', '=', True)]"/>
+							</group>
+							<group string="Extra Info">
+								<field name="comment"/>
+							</group>
+						</page>
+						<page string="chat Details">
+							<group string="chat">
+								<field name="channel_id"/>
+							</group>
+							<group string="History" class="o_history_container">
+								<field name="channel_message_ids" context="{'action_ref': 'mail.action_discuss'}"/>
+							</group>
+						</page>
+					</notebook>
+                </sheet>
+				<div class="oe_chatter">
+					<field name="message_follower_ids" groups="base.group_user"/>
+					<field name="activity_ids"/>
+					<field name="message_ids"/>
+				</div>
+			</form>
+		</field>
+	</record>
+
+	<record id="kaelo_activity_tracker_action" model="ir.actions.act_window">
+		<field name="name">kaelo.activity.tracker</field>
+		<field name="res_model">kaelo.activity.tracker</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="context">{}</field>
+		<field name="view_mode">tree,form,pivot</field>
+	</record>
+	<menuitem id="menu_kaelo_activity_tracker"
+			  sequence= "99"
+			  name= "kaelo_activity_tracker"
+			  action="kaelo_activity_tracker_action"/>
+
+	<record id="res_partner_form_inherit_kaelo" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit.kaelo</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_type']" position="after">
+					<label for="kaelo_client" string="Kaelo Client" invisible="not is_company"/>
+                    <field name="kaelo_client" invisible="not is_company"/>
+					<label for="kaelo_consultant" string="Kaelo Consultant" invisible="is_company"/>
+                    <field name="kaelo_consultant" invisible="is_company"/>
+					<label for="intermediary_consultant" string="Intermediary Consultant" invisible="is_company"/>
+                    <field name="intermediary_consultant" invisible="is_company"/>
+					<label for="intermediary_house" string="Intermediary House" invisible="not is_company"/>
+                    <field name="intermediary_house" invisible="not is_company"/>
+                </xpath>
+				<xpath expr="//field[@name='vat']" position="after">
+                    <field name="cipc" invisible="not kaelo_client"/>
+                    <field name="intermediary_house_id" invisible="not kaelo_client" domain="[('intermediary_house', '=', True)]"/>
+                    <field name="intermediary_consultant_id" invisible="not kaelo_client" domain="[('intermediary_consultant', '=', True)]"/>
+                    <field name="manager_id" invisible="not kaelo_consultant" domain="[('kaelo_consultant', '=', True)]"/>
+                </xpath>
+				<xpath expr="//page[@name='contact_addresses']" position="after">
+                    <page name="kaelo_contacts" string="Kaelo Consultants" invisible="not kaelo_client">
+						<field name="kaelo_consultant_ids" domain="[('kaelo_consultant', '=', True)]"/>
+					</page>
+					<page name="kaelo_subs" string="Kaelo subordinates">
+						<field name="subordinate_ids"/>
+					</page>
+                </xpath>
+            </field>
+        </record>
+
+</odoo>

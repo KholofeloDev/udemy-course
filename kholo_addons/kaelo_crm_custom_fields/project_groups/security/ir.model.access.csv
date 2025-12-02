@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_access_group_stage_user,access.project.access.group.stage.user,model_project_access_group_stage,project_groups.group_project_access_user,1,1,1,0
+access_project_access_group_stage_admin,access.project.access.group.stage.admin,model_project_access_group_stage,project_groups.group_workgroup_admin,1,1,1,1
+access_project_access_group_user,access.project.access.group.user,model_project_access_group,project_groups.group_project_access_user,1,1,1,0
+access_project_access_group_admin,access.project_access_group.admin,model_project_access_group,base.group_system,1,1,1,1
+
+access_project_access_group_stage_external,access.project.access.group.stage.external,model_project_access_group_stage,project_groups.group_workgroup_external,1,1,1,0
+access_dms_access_group_external,dms_access_group_external.external,dms.model_dms_access_group,project_groups.group_workgroup_external,1,1,1,0
+access_project_access_group_external,access.project.access.group.user.external,model_project_access_group,project_groups.group_workgroup_external,1,1,1,0

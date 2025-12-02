@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- Parent config menu under Contacts -->
+  <menuitem id="menu_kaelo_config"
+            name="CRM Configuration"
+            parent="contacts.menu_contacts"
+            sequence="90"/>
+  <!-- Status -->
+  <record id="act_kaelo_tax_status" model="ir.actions.act_window">
+    <field name="name">Statuses</field>
+    <field name="res_model">kaelo.tax.status</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <menuitem id="menu_kaelo_tax_status"
+            parent="menu_kaelo_config"
+            action="act_kaelo_tax_status"
+            sequence="1"/>
+
+  <!-- Product (simple) -->
+  <record id="act_kaelo_tax_product_simple" model="ir.actions.act_window">
+    <field name="name">Products (simple)</field>
+    <field name="res_model">kaelo.tax.product.simple</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <menuitem id="menu_kaelo_tax_product_simple"
+            parent="menu_kaelo_config"
+            action="act_kaelo_tax_product_simple"
+            sequence="2"/>
+
+  <!-- Regions -->
+  <record id="act_kaelo_tax_region" model="ir.actions.act_window">
+    <field name="name">Regions</field>
+    <field name="res_model">kaelo.tax.region</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <menuitem id="menu_kaelo_tax_region"
+            parent="menu_kaelo_config"
+            action="act_kaelo_tax_region"
+            sequence="3"/>
+
+  <!-- Product Options -->
+  <record id="act_kaelo_tax_product_option" model="ir.actions.act_window">
+    <field name="name">Product Options</field>
+    <field name="res_model">kaelo.tax.product.option</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <menuitem id="menu_kaelo_tax_product_option"
+            parent="menu_kaelo_config"
+            action="act_kaelo_tax_product_option"
+            sequence="4"/>
+
+  <!-- EAP / VAS Notes -->
+  <record id="act_kaelo_tax_eap_vas_note" model="ir.actions.act_window">
+    <field name="name">EAP / VAS Notes</field>
+    <field name="res_model">kaelo.tax.eap.vas.note</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <menuitem id="menu_kaelo_tax_eap_vas_note"
+            parent="menu_kaelo_config"
+            action="act_kaelo_tax_eap_vas_note"
+            sequence="5"/>
+
+</odoo>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Parent/root menu -->
+    <menuitem id="menu_external_links_root"
+              name="External Links"
+              parent="menu_project_access_group_root"
+              sequence="5"
+              groups="base.group_user"/>
+
+    <!-- Kaelo University -->
+    <record id="act_url_kaelo_university" model="ir.actions.act_url">
+        <field name="name">Kaelo University</field>
+        <field name="url">https://university.kaelo.co.za/login/index.php</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_kaelo_university"
+              name="Kaelo University"
+              parent="menu_external_links_root"
+              action="act_url_kaelo_university"
+              sequence="10"
+              groups="base.group_user"/>
+
+    <!-- Kaelo Talent -->
+    <record id="act_url_kaelo_talent" model="ir.actions.act_url">
+        <field name="name">Kaelo Talent</field>
+        <field name="url">https://ai.pivotaltalent.co.za/Account/Login</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_kaelo_talent"
+              name="Kaelo Talent"
+              parent="menu_external_links_root"
+              action="act_url_kaelo_talent"
+              sequence="20"
+              groups="base.group_user"/>
+
+    <!-- SmartRecruiters -->
+    <record id="act_url_smart_recruiters" model="ir.actions.act_url">
+        <field name="name">Smart Recruiters</field>
+        <field name="url">https://www.smartrecruiters.com/account/sign-in?redir=%2Fapp%2Fhome</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_smart_recruiters"
+              name="Smart Recruiters"
+              parent="menu_external_links_root"
+              action="act_url_smart_recruiters"
+              sequence="30"
+              groups="base.group_user"/>
+
+    <!-- Psiber -->
+    <record id="act_url_psiber" model="ir.actions.act_url">
+        <field name="name">Psiber</field>
+        <field name="url">https://jhb.psiberworks.com/mobile#HomeView</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_psiber"
+              name="Psiber"
+              parent="menu_external_links_root"
+              action="act_url_psiber"
+              sequence="40"
+              groups="base.group_user"/>
+
+    <!-- Kaelo MIP -->
+    <record id="act_url_kaelo_mip" model="ir.actions.act_url">
+        <field name="name">Kaelo MIP</field>
+        <field name="url">https://live.kaelo.co.za/cgi-bin/wspd_cgi.sh/WService=wsb_kxpliv/run.w?</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_kaelo_mip"
+              name="Kaelo MIP"
+              parent="menu_external_links_root"
+              action="act_url_kaelo_mip"
+              sequence="50"
+              groups="base.group_user"/>
+
+    <!-- Kaelo OWLS -->
+    <record id="act_url_kaelo_owls" model="ir.actions.act_url">
+        <field name="name">Kaelo OWLS</field>
+        <field name="url">https://kaelo.onowls.com/</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_kaelo_owls"
+              name="Kaelo OWLS"
+              parent="menu_external_links_root"
+              action="act_url_kaelo_owls"
+              sequence="60"
+              groups="base.group_user"/>
+
+    <!-- ApprovalMax -->
+    <record id="act_url_approvalmax" model="ir.actions.act_url">
+        <field name="name">ApprovalMax</field>
+        <field name="url">https://app.approvalmax.com/login</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_approvalmax"
+              name="ApprovalMax"
+              parent="menu_external_links_root"
+              action="act_url_approvalmax"
+              sequence="70"
+              groups="base.group_user"/>
+
+    <!-- Xero -->
+    <record id="act_url_xero" model="ir.actions.act_url">
+        <field name="name">Xero</field>
+        <field name="url">https://login.xero.com/identity/user/login</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_xero"
+              name="Xero"
+              parent="menu_external_links_root"
+              action="act_url_xero"
+              sequence="80"
+              groups="base.group_user"/>
+
+    <!-- Power BI -->
+    <record id="act_url_power_bi" model="ir.actions.act_url">
+        <field name="name">Power BI</field>
+        <field name="url">https://app.powerbi.com/home?experience=power-bi</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_power_bi"
+              name="Power BI"
+              parent="menu_external_links_root"
+              action="act_url_power_bi"
+              sequence="90"
+              groups="base.group_user"/>
+
+    <!-- EE Submissions -->
+    <record id="act_url_ee_submissions" model="ir.actions.act_url">
+        <field name="name">EE Submissions</field>
+        <field name="url">https://www.surveymonkey.com/r/DD89BSG</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_ee_submissions"
+              name="EE Submissions"
+              parent="menu_external_links_root"
+              action="act_url_ee_submissions"
+              sequence="100"
+              groups="base.group_user"/>
+
+    <!-- Kaelo IT Helpdesk Portal -->
+    <record id="act_url_kaelo_helpdesk" model="ir.actions.act_url">
+        <field name="name">Kaelo IT Helpdesk Portal</field>
+        <field name="url">https://kaelo.haloitsm.com/portal/home</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_kaelo_helpdesk"
+              name="Kaelo IT Helpdesk Portal"
+              parent="menu_external_links_root"
+              action="act_url_kaelo_helpdesk"
+              sequence="110"
+              groups="base.group_user"/>
+    <!-- Kaelo IT Helpdesk Portal -->
+    <record id="act_url_kaelo_payspace" model="ir.actions.act_url">
+        <field name="name">Payspace</field>
+        <field name="url">https://www.payspace.com/</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_kaelo_payspace"
+              name="Kaelo Payspace"
+              parent="menu_external_links_root"
+              action="act_url_kaelo_payspace"
+              sequence="110"
+              groups="base.group_user"/>
+	
+
+</odoo>

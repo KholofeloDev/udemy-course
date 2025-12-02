@@ -1,0 +1,44 @@
+<odoo>
+    <record id="project_project_form_inherit_grp_access" model="ir.ui.view">
+		<field name="name">project.project.form.inherit.grp.access</field>
+		<field name="model">project.project</field>
+		<field name="inherit_id" ref="project.edit_project"/>
+		<field name="arch" type="xml">
+			<field name="privacy_visibility" position="after">
+                <field name="edit_groups_ids" context="{'is_group_user':True}"/>
+            </field>
+		</field>
+	</record>
+    <!-- FORM VIEW: add an "ID" column labelled as Task # -->
+	<record id="project_task_form_inherit_grp_access" model="ir.ui.view">
+		<field name="name">project.project.form.inherit.grp.access</field>
+		<field name="model">project.task</field>
+		<field name="inherit_id" ref="project.view_task_form2"/>
+		<field name="arch" type="xml">
+			<page name="description_page" position="after">
+				<page name="kaelo" string="Group">
+					<group>
+						<field name="edit_groups_ids" context="{'is_group_user':True}"/>
+					</group>
+					
+				</page>
+            </page>
+			<xpath expr="//form//field[@name='name']" position="after">
+				<!-- plain text + readonly id field without its own label -->
+				<span class="ms-2">Task #</span>
+				<field name="id" readonly="1" nolabel="1" class="ms-1"/>
+			</xpath>
+		</field>
+	</record>
+    <!-- LIST/TREE VIEW: add an "ID" column labelled as Task # -->
+    <record id="project_task_tree_show_id" model="ir.ui.view">
+      <field name="name">project.task.tree.show.id</field>
+      <field name="model">project.task</field>
+      <field name="inherit_id" ref="project.view_task_tree2"/>
+      <field name="arch" type="xml">
+        <xpath expr="//tree/field[@name='name']" position="after">
+          <field name="id" string="Task #"/>
+        </xpath>
+      </field>
+    </record>
+</odoo>

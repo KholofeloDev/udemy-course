@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="mail.action_discuss" model="ir.actions.client">
+      <field name="context" eval="{
+        'default_channel_id': ref('mail.channel_all_employees'),
+        'default_active_id': ref('mail.channel_all_employees'),
+        'active_id': ref('mail.channel_all_employees')
+      }"/>
+    </record>
+  </data>
+</odoo>

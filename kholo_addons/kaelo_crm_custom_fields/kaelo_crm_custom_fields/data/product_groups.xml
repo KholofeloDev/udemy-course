@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="grp_kaelo_clinics" model="kaelo.product.group">
+      <field name="name">Kaelo Clinics</field>
+    </record>
+    <record id="grp_kaelo_gap" model="kaelo.product.group">
+      <field name="name">Kaelo Gap</field>
+    </record>
+    <record id="grp_kaelo_group_funeral" model="kaelo.product.group">
+      <field name="name">Kaelo Group Funeral</field>
+    </record>
+    <record id="grp_kaelo_health" model="kaelo.product.group">
+      <field name="name">Kaelo Health</field>
+    </record>
+    <record id="grp_kaelo_health_with_group_funeral" model="kaelo.product.group">
+      <field name="name">Kaelo Health With Group Funeral</field>
+    </record>
+    <record id="grp_kaelo_lifestyle" model="kaelo.product.group">
+      <field name="name">Kaelo Lifestyle</field>
+    </record>
+    <record id="grp_kaelo_money" model="kaelo.product.group">
+      <field name="name">Kaelo Money</field>
+    </record>
+    <record id="grp_western_gap" model="kaelo.product.group">
+      <field name="name">Western Gap</field>
+    </record>
+    <record id="grp_kaelo_lifestyle_with_kaelo_money" model="kaelo.product.group">
+      <field name="name">Kaelo Lifestyle with Kaelo Money</field>
+    </record>
+    <record id="grp_myhealth_vital" model="kaelo.product.group">
+      <field name="name">MyHealth Vital</field>
+    </record>
+    <record id="grp_myhealth_core" model="kaelo.product.group">
+      <field name="name">MyHealth Core</field>
+    </record>
+    <record id="grp_myhealth_plus" model="kaelo.product.group">
+      <field name="name">MyHealth Plus</field>
+    </record>
+    <record id="grp_accident_cover" model="kaelo.product.group">
+      <field name="name">Accident Cover</field>
+    </record>
+    <record id="grp_extended_accident_cover" model="kaelo.product.group">
+      <field name="name">Extended Accident Cover</field>
+    </record>
+    <record id="grp_lifestyle_benefits" model="kaelo.product.group">
+      <field name="name">Lifestyle Benefits</field>
+    </record>
+  </data>
+</odoo>

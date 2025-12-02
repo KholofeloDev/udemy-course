@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Timeline View for Project Tasks -->
+    <record id="view_task_timeline" model="ir.ui.view">
+        <field name="model">project.task</field>
+        <field name="type">timeline</field>
+        <field name="arch" type="xml">
+            <timeline date_start="date_assign"
+                      date_stop="date_end"
+                      string="Tasks"
+                      default_group_by="project_id"
+                      event_open_popup="true"
+                      colors="white: user_ids == []; #2ecb71: state == '1_done'; #ec7063: state == '1_canceled'"
+                      dependency_arrow="depend_on_ids"
+            >
+                <!-- Fields to fetch -->
+                <field name="user_ids" />
+                <field name="allocated_hours" />
+                <field name="date_assign" />
+                <field name="date_deadline" />
+                <field name="days_left" />
+
+                <!-- Template for each task -->
+                <templates>
+                    <t t-name="timeline-item">
+                        <div class="o_project_timeline_item">
+
+                            <!-- Assigned Users -->
+                            <t t-foreach="record.user_ids" t-as="user" t-key="user.id">
+                                <img
+                                    t-if="record.user_ids"
+                                    t-attf-src="/web/image/res.users/#{user}/image_128/16x16"
+                                    t-att-title="record.user"
+                                    width="16"
+                                    height="16"
+                                    class="mr8"
+                                    alt="User"
+                                />
+                            </t>
+
+                            <!-- Task Name -->
+                            <span name="display_name" class="fw-bold">
+                                <t t-esc="record.display_name" />
+                            </span>
+
+                            <!-- Allocated Hours -->
+                            <small
+                                name="allocated_hours"
+                                class="text-info ml4"
+                                t-if="record.allocated_hours"
+                            >
+                                <t t-out="formatters.get('float_time')(record.allocated_hours)" />
+                            </small>
+
+                            <!-- Start Date, Deadline & Days Left -->
+                            <div class="text-muted ml4">
+                                <t t-if="record.date_assign">
+                                    Start: <t t-esc="record.date_assign"/>
+                                </t>
+                                <t t-if="record.date_deadline">
+                                    | Deadline: <t t-esc="record.date_deadline"/>
+                                </t>
+
+                                <!-- Days Left / Overdue -->
+                                <t t-if="record.days_left &gt;= 0">
+                                    (<t t-esc="record.days_left"/> days left)
+                                </t>
+                                <t t-else="">
+                                    (<t t-esc="0 - record.days_left"/> days overdue)
+                                </t>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </timeline>
+        </field>
+    </record>
+
+    <!-- Action Window with Timeline mode -->
+    <record id="project.action_view_task" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form,calendar,timeline,pivot,graph,activity</field>
+    </record>
+</odoo>

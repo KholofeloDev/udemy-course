@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kaelo_tax_status_user,kaelo.tax.status,model_kaelo_tax_status,sales_team.group_sale_salesman,1,1,1,0
+access_kaelo_tax_product_simple_user,kaelo.tax.product.simple,model_kaelo_tax_product_simple,sales_team.group_sale_salesman,1,1,1,0
+access_kaelo_tax_region_user,kaelo.tax.region,model_kaelo_tax_region,sales_team.group_sale_salesman,1,1,1,0
+access_kaelo_tax_product_option_user,kaelo.tax.product.option,model_kaelo_tax_product_option,sales_team.group_sale_salesman,1,1,1,0
+access_kaelo_tax_eap_vas_note_user,kaelo.tax.eap.vas.note,model_kaelo_tax_eap_vas_note,sales_team.group_sale_salesman,1,1,1,0
+access_kaelo_tax_status_manager,kaelo.tax.status,model_kaelo_tax_status,sales_team.group_sale_manager,1,1,1,1
+access_kaelo_tax_product_simple_manager,kaelo.tax.product.simple,model_kaelo_tax_product_simple,sales_team.group_sale_manager,1,1,1,1
+access_kaelo_tax_region_manager,kaelo.tax.region,model_kaelo_tax_region,sales_team.group_sale_manager,1,1,1,1
+access_kaelo_tax_product_option_manager,kaelo.tax.product.option,model_kaelo_tax_product_option,sales_team.group_sale_manager,1,1,1,1
+access_kaelo_tax_eap_vas_note_manager,kaelo.tax.eap.vas.note,model_kaelo_tax_eap_vas_note,sales_team.group_sale_manager,1,1,1,1

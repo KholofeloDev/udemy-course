@@ -1,0 +1,88 @@
+<odoo>
+	<record id="category_kaelo_internal_security" model="ir.module.category">
+        <field name="name">Kaelo Internal</field>
+    </record>
+	<record id="group_project_access_user" model="res.groups">
+		<field name="name">Internal Group user</field>
+		<field name="comment">user on Groups</field>
+		<field name="category_id" ref="category_kaelo_internal_security"/>
+		<field name="implied_ids" eval="[(4, ref('base.group_user')),(4, ref('dms.group_dms_user'))]" />
+		<field name="users" eval="[(4, ref('base.user_admin'))]"/>
+	</record>
+	<record id="group_project_access_manager" model="res.groups">
+		<field name="name">Group manager</field>
+		<field name="comment">Full oversight on Groups</field>
+		<field name="category_id" ref="category_kaelo_internal_security"/>
+		<field name="implied_ids" eval="[(4, ref('group_project_access_user')),(4, ref('dms.group_dms_manager'))]" />
+		<field name="users" eval="[(4, ref('base.user_admin'))]"/>
+	</record>
+	<record id="group_workgroup_admin" model="res.groups">
+		<field name="name">Workgroup Admin</field>
+		<field name="comment">Full Administrative oversight on Groups</field>
+		<field name="category_id" ref="category_kaelo_internal_security"/>
+		<field name="implied_ids" eval="[(4, ref('group_project_access_manager')),(4, ref('dms.group_dms_manager'))]" />
+		<field name="users" eval="[(4, ref('base.user_admin'))]"/>
+	</record>
+	<record id="group_workgroup_sale_marketing_external" model="res.groups">
+		<field name="name">Sale and Marketing Group</field>
+		<field name="comment">Sale and Marketing User Group</field>
+<!--		<field name="implied_ids" eval="[(4, ref('base.group_user'))]" />-->
+<!--		<field name="category_id" ref="category_kaelo_internal_security"/>-->
+	</record>
+	<!--    internal record rules/-->
+	<record id="internal_rule" model="ir.rule">
+		<field name="name">Internal Work Groups</field>
+		<field name="model_id" ref="project_groups.model_project_access_group"/>
+		<field name="domain_force">[('group_type', '=', 'internal')]</field>
+		<field name="groups" eval="[(4,ref('project_groups.group_project_access_user'))]"/>
+	</record>user
+	<!--    external users -->
+	
+	<record id="category_kaelo_external_security" model="ir.module.category">
+        <field name="name">Kaelo External</field>
+    </record>
+	<record id="group_workgroup_external" model="res.groups">
+		<field name="name">External Workgroup User</field>
+		<field name="comment">External user on Groups</field>
+		<field name="implied_ids" eval="[(4, ref('dms.group_dms_user'))]" />
+		<field name="category_id" ref="category_kaelo_external_security"/>
+	</record>
+	
+	<record id="external_rule" model="ir.rule">
+		<field name="name">External Work Groups</field>
+		<field name="model_id" ref="project_groups.model_project_access_group"/>
+		<field name="domain_force">[('group_type', '=', 'external')]</field>
+		<!--        <field name="perm_read" eval="False"/>-->
+		<field name="groups" eval="[(4,ref('project_groups.group_workgroup_external'))]"/>
+	</record>
+<!--	access group rules-->
+	<!-- read -->
+<!--	todo: rather add this to existing RecordRule-->
+	<record id="rule_project_read_by_group" model="ir.rule">
+		<field name="name">Project - Read by Group</field>
+		<field name="model_id" ref="project.model_project_project"/>
+		<field name="groups" eval="[(4, ref('base.group_user')), (4, ref('base.group_portal'))]"/>
+		<field name="domain_force">
+			['|',
+			('edit_groups_ids.user_ids', 'in', user.id),
+			('readonly_groups_ids.user_ids', 'in', user.id)
+			]
+		</field>
+		<field name="perm_read" eval="1"/>
+		<field name="perm_write" eval="0"/>
+		<field name="perm_create" eval="0"/>
+		<field name="perm_unlink" eval="0"/>
+	</record>
+	
+	<!-- Write/Create/Delete -->
+	<record id="rule_project_write_by_group" model="ir.rule">
+		<field name="name">Project - Write by Edit Group</field>
+		<field name="model_id" ref="project.model_project_project"/>
+		<field name="groups" eval="[(4, ref('base.group_user')), (4, ref('base.group_portal'))]"/>
+		<field name="domain_force">[('edit_groups_ids.user_ids', 'in', user.id)]</field>
+		<field name="perm_read" eval="1"/>
+		<field name="perm_write" eval="1"/>
+		<field name="perm_create" eval="1"/>
+		<field name="perm_unlink" eval="1"/>
+	</record>
+</odoo>

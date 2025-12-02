@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="rule_crm_lead_group_policy_line_company" model="ir.rule">
+      <field name="name">Lead Group Policy Line: company access</field>
+      <field name="model_id" ref="model_crm_lead_group_policy_line"/>
+      <field name="domain_force">[('lead_id.company_id','in', user.company_ids.ids)]</field>
+      <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+  </data>
+</odoo>

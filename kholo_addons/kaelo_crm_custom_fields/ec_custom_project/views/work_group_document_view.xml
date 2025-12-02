@@ -1,0 +1,18 @@
+<odoo>
+    <record id="view_project_access_group_form_inherit" model="ir.ui.view">
+        <field name="name">project.access.group.form.inherit</field>
+        <field name="model">project.access.group</field>
+        <field name="inherit_id" ref="project_groups.view_project_access_group_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']/button[@name='action_get_group_projects']" position="after">
+                <button class="oe_stat_button" type="object"
+                        name="action_get_group_custom" icon="fa-star"
+                        context="{'search_default_group_id':id}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Documents</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

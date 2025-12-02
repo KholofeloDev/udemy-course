@@ -1,0 +1,230 @@
+<odoo>
+    <record id="view_project_access_group_tree" model="ir.ui.view">
+        <field name="name">project.access.group.tree</field>
+        <field name="model">project.access.group</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="active" groups="base.group_system" optional="hide"/>
+                <field name="user_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_project_access_group_form" model="ir.ui.view">
+        <field name="name">project.access.group.form</field>
+        <field name="model">project.access.group</field>
+        <field name="arch" type="xml">
+            <form string="Work Group">
+                <header>
+                    
+                    <button name="action_join_group" type="object" string="Join Group" invisible="is_user_member != False" class="btn-primary"/>
+                    <button name="action_leave_group" type="object" string="Leave Group" invisible="is_user_member == False" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div name="button_box" class="oe_button_box">
+                        <button class="oe_stat_button" type="object"
+                                name="action_get_group_tasks" icon="fa-book"
+                                context="{'search_default_group_id':id}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Tasks</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" type="object"
+                                name="action_get_group_projects" icon="fa-book"
+                                context="{'search_default_group_id':id}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Projects</span>
+                            </div>
+                        </button>
+	                    <button class="oe_stat_button" type="object"
+                                name="action_get_group_directory" icon="fa-folder">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Directory</span>
+                            </div>
+                        </button>
+	                    <button class="oe_stat_button" type="object"
+                                name="action_get_group_directory_perms" icon="fa-folder" invisible="not super_access">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Directory Permissions</span>
+                            </div>
+                        </button>
+                <!--    <button class="oe_stat_button" type="object"
+                                name="action_open_discuss_channel" icon="fa-book">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Feed</span>
+                            </div>
+                        </button> -->
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        
+                        <group>
+                            <field name="is_user_member" invisible="1"/>
+                            <!-- <field name="is_user_not_member"/> -->
+                            <field name="name"/>
+                            <field name="super_access"/>
+                            <field name="description"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="owner_id" groups="project_groups.group_project_access_manager"/>
+                            <field name="moderator_id" groups="project_groups.group_project_access_manager"/>
+                            <field name="group_type" groups="project_groups.group_project_access_manager"/>
+                        </group>
+                    </group>
+                    <notebook>
+						<page string="Member Details" groups="project_groups.group_project_access_manager">
+							<group string="Members">
+								<field name="user_ids" widget="many2many_tags"/>
+							</group>
+						</page>
+					</notebook>
+                </sheet>
+                <div class="oe_chatter">
+					<field name="message_follower_ids" groups="base.group_user"/>
+					<field name="activity_ids"/>
+					<field name="message_ids"/>
+				</div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_project_access_group_search" model="ir.ui.view">
+        <field name="name">project.access.group.search</field>
+        <field name="model">project.access.group</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <!-- <field name="is_archived"/> -->
+                <field name="user_ids"/>
+                <field name="group_type"/>
+                <filter name="internal" string="Internal" domain="[('group_type', '=', 'internal')]"/>
+                <filter name="external" string="External" domain="[('group_type', '=', 'external')]"/>
+                <filter name="joined" string="Joined Groups" domain="[('user_ids', 'in', [uid])]"/>
+                <filter name="not_joined" string="Not Joined" domain="[('user_ids', 'not in', [uid])]"/>
+                <!-- <filter name="archived" string="Archived" domain="[('is_archived', '=', True)]"/> -->
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <!-- <filter string="Archived" domain="[('active','=',False)]"/> -->
+                <filter name="my_groups"
+                        string="My Groups"
+                        domain="[('user_ids', 'in', [uid])]"
+                        help="Show groups where you are a member"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- WINDOW ACTION: lists only groups the current user belongs to -->
+    <record id="action_my_project_access_groups" model="ir.actions.act_window">
+        <field name="name">My Groups</field>
+        <field name="res_model">project.access.group</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('user_ids', 'in', [uid])]</field>
+        <field name="context">
+            {
+                'search_default_my_groups': 1,
+                'group_by': 'group_stage_id'
+            }
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No groups yet. Create one and add members.
+            </p>
+        </field>
+    </record>
+    
+    <record id="action_account_moves_all_a" model="ir.actions.act_window">
+        <field name="context">{'create':0}</field>
+        <field name="name">Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="domain">[('display_type', 'not in', ('line_section', 'line_note'))]</field>
+        <field name="view_id" ref="view_project_access_group_tree"/>
+        <field name="view_mode">tree,pivot,graph,kanban</field>
+    </record>
+
+    
+
+    <record id="action_project_access_group" model="ir.actions.act_window">
+        <field name="name">Work Groups</field>
+        <field name="res_model">project.access.group</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem 
+        id="menu_project_access_group_root" 
+        name="KaeloConnect"/>
+    <menuitem id="menu_my_project_access_groups"
+            name="My Groups"
+            parent="menu_project_access_group_root"
+            action="action_my_project_access_groups"
+            sequence="3"/>
+    <menuitem
+        id="calendar_event_menu"
+        name="Calendar"
+        sequence="4"
+        action="calendar.action_calendar_event"
+        parent="menu_project_access_group_root"
+        groups="base.group_user"/>
+    <menuitem
+        id="menu_todo_todos"
+        name="To-do"
+        action="project_todo.project_task_preload_action_todo"
+        parent="menu_project_access_group_root"/>
+    <menuitem id="menu_dms_files"
+            name="Documents"
+            parent="menu_project_access_group_root"
+            action="dms.action_dms_file"
+            sequence="3"/>
+    <menuitem
+        id="menu_project_access_group_config"
+        parent="menu_project_access_group_root"
+        groups="group_workgroup_admin"
+        name="Configuration"/>
+    <menuitem 
+            id="menu_project_access_group" 
+            name="Manage Groups" 
+            parent="menu_project_access_group_config"
+            action="action_project_access_group" 
+            sequence="6"/>
+    <!-- <menuitem 
+            id="menu_feed" 
+            name="Feed" 
+            parent="menu_project_access_group_root"
+            action="mail.action_discuss"/> -->
+    <menuitem
+            name="Projects"
+            id="menu_projects"
+            parent="menu_project_access_group_root"
+            action="project.open_view_project_all"
+            sequence="2"
+        />
+    <menuitem
+            name="Projects"
+            id="menu_projects_group_stage"
+            parent="menu_project_access_group_root"
+            action="project.open_view_project_all_group_stage"
+            groups="project.group_project_stages"
+            sequence="2"
+        />
+    <menuitem
+            name="Tasks"
+            parent="menu_project_access_group_root"
+            id="menu_project_management"
+            sequence="1"
+        >
+    <menuitem
+            name="My Tasks"
+            id="menu_project_management_my_tasks"
+            action="project.action_server_view_my_task"
+            sequence="1"
+        />
+    <menuitem
+            name="All Tasks"
+            id="menu_project_management_all_tasks"
+            action="project.action_view_all_task"
+            groups="group_workgroup_admin,group_project_access_manager"
+            sequence="1"
+            />
+    </menuitem>
+    
+</odoo>

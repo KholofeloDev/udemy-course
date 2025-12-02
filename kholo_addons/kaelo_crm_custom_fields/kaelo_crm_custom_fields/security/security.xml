@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+
+    <!-- CRM team -->
+    <record id="group_kaelo_crm_team" model="res.groups">
+      <field name="name">Kaelo CRM Team</field>
+    </record>
+
+    <!-- Users allowed to be selected as “Person Who Generate Quote” -->
+    <record id="group_kaelo_quote_generators" model="res.groups">
+      <field name="name">Kaelo Quote Generators</field>
+    </record>
+
+  </data>
+</odoo>
